@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SIC Task Board (read-only)</title>
+<style>
+:root{color-scheme:light dark;--b:#8884;--open:#1a7f37}
+body{font:14px/1.45 system-ui,sans-serif;max-width:1100px;margin:0 auto;padding:1rem}
+header{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;align-items:baseline;justify-content:space-between}
+h1{margin:.2rem 0;font-size:1.4rem} code,.mono{font-family:ui-monospace,monospace;font-size:12px}
+.bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.8rem 0}
+input,select,button{font:inherit;padding:.3rem .5rem}
+input.rpc{min-width:18rem;flex:1}
+#msg{padding:.5rem;border-radius:6px;margin:.5rem 0}.err{background:#d1242f22;border:1px solid #d1242f}.info{background:#8882}
+table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--b);padding:.4rem;text-align:left;vertical-align:top}
+tr.open{background:#1a7f3722;box-shadow:inset 4px 0 var(--open)}
+.badge{padding:.1rem .5rem;border-radius:99px;border:1px solid var(--b);white-space:nowrap}
+tr.open .badge{background:var(--open);color:#fff;border-color:var(--open);font-weight:600}
+.wrap{overflow-wrap:anywhere}
+@media(max-width:700px){.hide{display:none}}
+</style></head><body>
+<header><h1>SIC Task Board <small>(read-only)</small></h1>
+<div>Contract <a id="caddr" class="mono" target="_blank" rel="noopener"></a> · version <b id="ver">…</b> · next task id <b id="next">…</b></div></header>
+<p>Live data from Base mainnet via public RPC. No wallet, no keys, no backend, no tracking.</p>
+<div class="bar">
+ <label>Status <select id="filter"></select></label>
+ <label>RPC <input id="rpc" class="rpc" placeholder="https://… (comma-separated; empty = defaults)"></label>
+ <button id="reload">Reload</button> <span id="upd" class="mono"></span>
+</div>
+<div id="msg" class="info" hidden></div>
+<table><thead><tr><th>ID</th><th>Status</th><th>USDC</th><th>Deadline</th><th>Poster</th><th>Worker</th><th class="hide">specHash</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="mono">Amount shows 0 once a task is settled (the contract clears it on payout). Source: <a href="https://github.com/siccfo/sic-escrow/tree/main/examples/task-board">examples/task-board</a> · MIT</p>
+<script type="module" src="app.js"></script>
+</body></html>
